@@ -1,0 +1,14 @@
+- A process is an operating-system unit of resource ownership. It normally has its own virtual address space and resources such as file descriptors and permissions.
+- Threads are independent execution paths within a process. They share the process's virtual address space and many of its resources, but each thread has its own register state, stack, and program counter.
+- Each thread is also a schedulable entity. The operating system schedules threads; it does not schedule a process separately, although process and thread usage is often described at a higher level.
+- A process may have multiple threads. The operating system can run those threads on different CPU cores at the same time, subject to CPU availability and the process or runtime.
+- Parallel execution can improve throughput for independent tasks and responsiveness for applications that block on I/O or other slow operations. It does not improve memory virtualization and does not guarantee better performance.
+- Threads are generally lighter weight than processes because they avoid creating a separate address space and may share process resources. Thread creation and switching can still have significant costs.
+- Threads share the heap and global variables of their process. This makes communication between threads cheap, but also requires synchronization for shared mutable data.
+- Linux commonly represents both processes and threads with `task_struct` objects. Processes and threads can be created by the `clone` system call with different flags; Linux also calls an individual thread a lightweight process (LWP) and identifies it with a thread ID.
+- Pthreads is an API for operating-system threads. A pthread implementation commonly maps each thread to a kernel schedulable entity.
+- Modern Java platform threads are typically implemented as OS threads and managed by the JVM. Java virtual threads are lightweight tasks managed by the JVM and mounted onto carrier OS threads.
+- Go goroutines are managed by the Go runtime. The runtime multiplexes them onto a smaller number of OS threads using an M:N-style scheduler.
+- Rust `std::thread` creates operating-system threads. Asynchronous Rust tasks are separate lightweight runtime objects and are scheduled onto threads by an async runtime.
+- Node.js uses a JavaScript event loop in a main thread. `Worker Threads` create OS threads with separate JavaScript environments; other APIs may use OS-managed work threads internally.
+- in .NET, `System.Threading.Thread` creates OS threads. `Task` objects are lightweight runtime objects that are scheduled onto threads by the .NET runtime.
