@@ -40,6 +40,9 @@ venv/
 /pkg/
 vendor/
 node_modules/
+**/build/
+**/*.o
+**/*.a
 
 # --- IDE / editor ---
 .idea/
@@ -58,3 +61,23 @@ desktop.ini
 .obsidian/
 .claude/
 .cargo/
+
+# --- Compiled C executables ---
+/Systems programming/Signals/siglog
+/Systems programming/Signals/winch
+/Systems programming/Stack Overflow/so
+/Systems programming/bytewrite/bw
+/Systems programming/concurrency/counter
+/Systems programming/concurrency/fbz
+/Systems programming/concurrency/multi-sort/ms
+/Systems programming/concurrency/ring-buffer/rb
+/Systems programming/cputime/cputime
+/Systems programming/jobs/jcs
+/Systems programming/memory/s
+/Systems programming/memory/mmap-stream/client
+/Systems programming/memory/mmap-stream/server
+/Systems programming/memory/socket-stream/client
+/Systems programming/memory/socket-stream/server
+/Systems programming/process/p
+/Systems programming/shell & pipes/cs
+/Systems programming/shell & pipes/sp
